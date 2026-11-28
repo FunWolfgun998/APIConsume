@@ -1,4 +1,4 @@
 package org.example;
 
-public record Type(String name) {
+public record Type(TypeInfo typeInfo) {
 }

@@ -8,7 +8,6 @@ public class Main {
         API api = API.getInstance();
         String pokemon = readln("Inserisci il pokemon: ");
         try{
-
             println(api.getpokemonByName(pokemon));
         }
         catch(Exception e)
