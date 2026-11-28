@@ -1,4 +1,4 @@
 package org.example;
 
-public record Types (int slot, Type ) {
+public record Types (Type type) {
 }

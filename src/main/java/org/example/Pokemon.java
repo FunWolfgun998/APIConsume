@@ -1,4 +1,8 @@
 package org.example;
 
-public class Pokemon {
+import java.util.List;
+
+public record Pokemon(int id, String name, List<Types> types)
+{
+
 }
