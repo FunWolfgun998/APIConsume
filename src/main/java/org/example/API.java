@@ -27,12 +27,16 @@ public class API {
     }
 
     public Pokemon getPokemon(String nameOrId) throws IOException, InterruptedException {
-        String input = nameOrId.toLowerCase().trim();
+        String input = nameOrId.toLowerCase().trim().replace(" ", "-");
 
         HttpRequest request = HttpRequest.newBuilder().GET().uri(URI.create(urlBase + "pokemon/" + input)).build();
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
         if(response.statusCode() != 200){
-            throw new RuntimeException("Failed! Error: " + response.statusCode());
+            String message = "Failed! Error: " + response.statusCode();
+            if(response.statusCode() == 404){
+                message = "Pokemon not found: "+nameOrId;
+            }
+            throw new RuntimeException(message);
         }
         Gson gson = new Gson();
         return gson.fromJson(response.body(), Pokemon.class);

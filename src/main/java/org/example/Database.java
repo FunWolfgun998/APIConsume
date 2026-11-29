@@ -5,7 +5,6 @@ import java.util.ArrayList;
 
 import static java.lang.IO.println;
 
-
 public class Database {
     private static Database instance;
     private Connection connection;
@@ -14,11 +13,11 @@ public class Database {
         try {
             connection = DriverManager.getConnection("jdbc:sqlite:database.db");
             createTable();
-        }
-        catch (SQLException e) {
+        }catch (SQLException e){
             throw new RuntimeException(e);
         }
     }
+
     public static Database getInstance(){
         if (instance == null){
             instance = new Database();
@@ -32,6 +31,7 @@ public class Database {
             stmt.execute(sql);
         }
     }
+
     public boolean testConnection() throws SQLException{
         return connection != null && connection.isValid(5);
     }
@@ -41,7 +41,7 @@ public class Database {
             println("Error on connection to database.");
             return null;
         }
-        input = input.toLowerCase().trim();
+        input = input.toLowerCase().trim().replace(" ", "-");
 
         String sql = input.matches("\\d+")? "SELECT * FROM pokemon WHERE id = ?" : "SELECT * FROM pokemon WHERE LOWER(name) = ?";
         try(PreparedStatement stmt = connection.prepareStatement(sql)) {
@@ -84,5 +84,4 @@ public class Database {
         }
         return true;
     }
-
 }
